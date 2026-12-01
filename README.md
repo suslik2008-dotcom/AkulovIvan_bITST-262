@@ -8,6 +8,11 @@
 3. Рассчитываем полученную теплоту с помощью одного из 3 формул в зависимости от значения x  
    <img width="282" height="102" alt="image" src="https://github.com/user-attachments/assets/5602a39e-33e0-4f7a-814e-015da331d563" />
 
+
+
+$$Q(X) = \begin{cases} (X-0.5)^2 + 8, & X < 0.5 \ 2\sqrt{X+0.75} + 42, & 0.5 \le X \le 2 \ 3X + 54, & X > 2 \end{cases}$$
+
+
 4. Выводим полученное значение теплоты q
 <img width="659" height="662" alt="image" src="https://github.com/user-attachments/assets/c512070d-ba38-4859-b03a-3bf863d53298" />
 <img width="349" height="665" alt="image" src="https://github.com/user-attachments/assets/63f3a836-c4b2-4669-8aab-21e8cc91be75" />
