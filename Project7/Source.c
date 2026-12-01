@@ -37,9 +37,3 @@ double control(double q1, double q2) {
 	if (fabs(q1 - q2) <= max_delt_p) { return signal(1); }
 	return signal(2);
 }
-
-double function(double x) {
-	if (x < p_min) { return pow(x - 0.5, 2) + 8; } //Эквивалентно q= pow(x-0.5, 2)/1 + 8
-	if (x >= p_min && x <= p_max) { return 2 * pow(x + 0.75, 0.5) + 42; }//Эквивалентно q= 2 * pow(x-1.25+2, 0.5) + 42
-	if (x > p_max) { return 3 * x + 54; } //Эквивалентно q= 3*(x-2) + 60
-}
