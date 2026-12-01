@@ -8,15 +8,15 @@
 #define max_delt_p 5.0
 
 double function(double x); // Функция для рассчёта q
-double control(double q1, double q2); // Функция для контроля состояния
-double signal(int n); // Функция для вывода состояния
-double readfile(); // Фунуция для чтения файлов. Будет создана, когда начнётся изучение соответствующей темы.
+void control(double q1, double q2); // Функция для контроля состояния
+double readfile() { return 0; } // Фунуция для чтения файлов.
 
 int main(void)
 {
 	setlocale(LC_ALL, "RUS");
-	double x;
-	printf("Здравствуйте, пользователь. Введите давление(в бар) >> ");
+	double x, n = 40;
+	printf("Здравствуйте, пользователь. Программа рассчитывает количество теплоты Q по заданному давлению X и контролирует состояние реактора.\n");
+	printf("Введите давление(в бар) для определения колличества теплоты >> ");
 	scanf("%lf", &x);
 	double q = function(x);
 	printf("Q=%lf", q);
@@ -26,14 +26,15 @@ int main(void)
 
 
 
-double signal(int n) {
-	switch (n) {
-	case 1: printf("normal"); break;
-	case 2: printf("warning"); break;
-	}
+
+
+void control(double q1, double q2) {
+	if (fabs(q1 - q2) <= max_delt_p) { printf("normal"); }
+	else { printf("warning"); }
 }
 
-double control(double q1, double q2) {
-	if (fabs(q1 - q2) <= max_delt_p) { return signal(1); }
-	return signal(2);
+double function(double x) {
+	if (x < p_min) { return pow(x - 0.5, 2) + 8; } //Эквивалентно q= pow(x-0.5, 2)/1 + 8
+	if (x >= p_min && x <= p_max) { return 2 * pow(x + 0.75, 0.5) + 42; }//Эквивалентно q= 2 * pow(x-1.25+2, 0.5) + 42
+	if (x > p_max) { return 3 * x + 54; } //Эквивалентно q= 3*(x-2) + 60
 }
