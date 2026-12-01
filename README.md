@@ -11,6 +11,7 @@
 
 4. Выводим полученное значение теплоты q
 <img width="659" height="662" alt="image" src="https://github.com/user-attachments/assets/c512070d-ba38-4859-b03a-3bf863d53298" />
+<img width="325" height="651" alt="image" src="https://github.com/user-attachments/assets/1b7c3f5c-518c-480b-9f7c-73461542911e" />
 
 
 
