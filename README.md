@@ -13,6 +13,8 @@
 <img width="659" height="662" alt="image" src="https://github.com/user-attachments/assets/c512070d-ba38-4859-b03a-3bf863d53298" />
 
 
+
+
 Расчёты:  
 для x = 0.3: q = pow(0.3-0.5, 2) + 8 = 0.04 + 8 = 8.04  
 для x = 0.69: q = 2 * pow(x+0.75, 0.5) + 42 = 2 * pow(1.44, 0.5) + 42 = 2 * 1.2 + 42 = 44.4  
