@@ -9,7 +9,7 @@
 
 double function(double x); // Функция для рассчёта q
 void control(double q1, double q2); // Функция для контроля состояния
-double readfile() { return 0; } // Фунуция для чтения файлов.
+double readfile() { return 0.0; } // Фунуция для чтения файлов.
 
 int main(void)
 {
