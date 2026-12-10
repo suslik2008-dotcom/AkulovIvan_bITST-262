@@ -8,8 +8,11 @@
 #define max_delt_p 5.0
 
 double function(double x); // Функция для рассчёта q
-void control(double q1, double q2); // Функция для контроля состояния
+int control(double q1, double q2); // Функция для контроля состояния
 double readfile() { return 0.0; } // Фунуция для чтения файлов.
+
+
+
 
 int main(void)
 {
@@ -28,10 +31,11 @@ int main(void)
 
 
 
-void control(double q1, double q2) {
-	if (fabs(q1 - q2) <= max_delt_p) { printf("normal"); }
-	else { printf("warning"); }
+int control(double q1, double q2) {
+	if (fabs(q1 - q2) <= max_delt_p) { return 1; } // Состояние: нормально
+	else {return 0; } // Состояние: тревога
 }
+
 
 double function(double x) {
 	if (x < p_min) { return pow(x - 0.5, 2) + 8; } //Эквивалентно q= pow(x-0.5, 2)/1 + 8
