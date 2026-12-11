@@ -17,12 +17,20 @@ double readfile() { return 0.0; } // Фунуция для чтения файл
 int main(void)
 {
 	setlocale(LC_ALL, "RUS");
-	double x, n = 40;
+	double x, q, q1, n = 40;
 	printf("Здравствуйте, пользователь. Программа рассчитывает количество теплоты Q по заданному давлению X и контролирует состояние реактора.\n");
 	printf("Введите давление(в бар) для определения колличества теплоты >> ");
 	scanf("%lf", &x);
-	double q = function(x);
-	printf("Q=%lf", q);
+	if (x >= 0) {
+		double q = function(x);
+		printf("Q=%lf\n", q);
+		printf("Введите последнее полученное значение Q >> ");
+		scanf("%lf", &q1);
+		if (control(q, q1)) printf("Состояние: нормально");
+		else printf("Состояние: тревога");
+	}
+	else { printf("Ввод отрицательных значений недопустим!"); }
+	
 }
 
 
@@ -33,7 +41,7 @@ int main(void)
 
 int control(double q1, double q2) {
 	if (fabs(q1 - q2) <= max_delt_p) { return 1; } // Состояние: нормально
-	else {return 0; } // Состояние: тревога
+	else { return 0; } // Состояние: тревога
 }
 
 
